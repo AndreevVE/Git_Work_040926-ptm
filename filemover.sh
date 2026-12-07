@@ -26,4 +26,49 @@
 	break
  done
 
+# Запрос расширения файлов, которые нужно скопировать
+read -p "Enter the file extension without the dot (e.g., txt): " file_extension
+while [[ -z "$file_extension" || "$file_extension" == *.* ]]
+do
+    if [[ -z "$file_extension" ]]
+    then
+        echo "Error: The request cannot be empty."
+    elif [[ "$file_extension" == *.* ]]
+    then 
+        echo "Error: The file extension cannot contain dots."
+    fi
+
+    read -p "Enter the file extension without the dot (e.g., txt): " file_extension
+done
+# Запросить новое расширение для файлов.
+
+# Проверка существования исходной директории и целевой директории
+
+if [ ! -d "$source_directory" ]; then
+  echo "Source dir doesn't exist"
+  exit 1
+fi
+
+if [ ! -r "$source_directory" ]; then
+  echo "Source dir is not Read permissions"
+  exit 1
+fi
+
+if [ ! -d "$target_directory" ]; then
+  echo "Target dir doesn't exist"
+  exit 1
+fi
+
+if [ ! -w "$target_directory" ]; then
+  echo "Target dir has now Write permissions"
+  exit 1
+fi
+
+
+
+# Проверка, есть ли файлы с указанным расширением в исходной директории
+
+# Копирование файлов с указанным расширением в целевую директорию
+
+# Архивация исходных файлов.
 
