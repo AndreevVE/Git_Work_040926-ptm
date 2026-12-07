@@ -13,5 +13,12 @@
 
 # Копирование файлов с указанным расширением в целевую директорию
 
+
+
+files=$(find "$source_directory" -type f -name "*.$new_file_extension")
+cp $files "$target_destination"
+echo "$files"
+
+
 # Архивация исходных файлов.
 
