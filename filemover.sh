@@ -15,7 +15,7 @@
 
 
 
-files=$(find "$source_directory" -type f -name "*.$new_file_extension")
+files=$(find "$source_directory" -type f -name "*.$file_extension")
 cp $files "$target_destination"
 echo "$files"
 
